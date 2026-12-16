@@ -8,7 +8,7 @@
       url = "github:nix-community/home-manager/release-26.05";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    codex.url = "github:openai/codex/rust-v0.178.0";
+    codex.url = "github:sadjow/codex-cli-nix/v0.178.0";
     # Hyprland plugins are ABI-sensitive, so keep this paired with the
     # compatible HyprGlass revision below.
     hyprland = {
