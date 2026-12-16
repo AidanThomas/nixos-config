@@ -54,6 +54,8 @@ in {
       pkgs.alejandra
       pkgs.tree-sitter
       pkgs.sqlc
+      pkgs.jq
+      pkgs.moq
 
       # Font
       pkgs.nerd-fonts.roboto-mono

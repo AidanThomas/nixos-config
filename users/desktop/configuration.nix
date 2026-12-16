@@ -199,7 +199,7 @@
   virtualisation.docker = {
     enable = true;
     daemon.settings = {
-      insecure-registries = ["192.168.1.111:5000"];
+      insecure-registries = ["192.168.1.101:5000"];
     };
   };
 
