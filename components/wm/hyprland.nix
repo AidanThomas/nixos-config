@@ -1,11 +1,13 @@
 {
   config,
+  lib,
   pkgs,
   pkgs-unstable,
   inputs,
   ...
 }: let
   system = pkgs.stdenv.hostPlatform.system;
+  defaultWallpaper = "${config.home.homeDirectory}/.wallpapers/sakura-lake.png";
   hyprland = inputs.hyprland.packages.${system}.hyprland.override {
     glaze-hyprland = pkgs.glaze;
   };
@@ -35,9 +37,48 @@ in {
     ../programs/hyprlock.nix
     ../programs/rofi.nix
 
-    ../services/hyprpaper.nix
     ../services/swayosd.nix
   ];
+
+  services.awww.enable = true;
+
+  # Waypaper updates its configuration when a wallpaper is selected, so seed
+  # a writable config on first activation.
+  home.activation.initializeWaypaper = lib.hm.dag.entryAfter ["writeBoundary"] ''
+    configFile=${lib.escapeShellArg "${config.xdg.configHome}/waypaper/config.ini"}
+    if [ ! -e "$configFile" ]; then
+      run mkdir -p "$(dirname "$configFile")"
+      run install -m 600 ${pkgs.writeText "waypaper-config.ini" ''
+      [Settings]
+      backend = awww
+      folder = ~/.wallpapers
+      monitors = All
+      wallpaper = ${defaultWallpaper}
+      swww_transition_type = fade
+      swww_transition_duration = 2
+    ''} "$configFile"
+    fi
+  '';
+
+  systemd.user.services.awww.Service.ExecStartPost = let
+    awww = "${config.services.awww.package}/bin/awww";
+    initializeWallpaper = pkgs.writeShellScript "initialize-wallpaper" ''
+      # Wait for the daemon to discover the outputs and load its cached images.
+      for attempt in {1..50}; do
+        if outputs=$(${awww} query --json 2>/dev/null) &&
+           echo "$outputs" | ${pkgs.jq}/bin/jq -e '[.[][]] | length > 0' >/dev/null; then
+          break
+        fi
+        sleep 0.2
+      done
+
+      # Seed outputs without a cached wallpaper with the existing default.
+      echo "$outputs" | ${pkgs.jq}/bin/jq -r '.[][] | select(.displaying | has("color")) | .name' |
+        while IFS= read -r monitor; do
+          ${awww} img --outputs "$monitor" --transition-type none "${defaultWallpaper}"
+        done
+    '';
+  in "${initializeWallpaper}";
 
   wayland.windowManager.hyprland = {
     enable = true;
@@ -69,6 +110,7 @@ in {
     pkgs.hyprshot
     pkgs.playerctl
     pkgs.cava
+    pkgs.waypaper
     pkgs-unstable.hyprshutdown
   ];
 
