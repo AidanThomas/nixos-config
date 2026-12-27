@@ -84,6 +84,11 @@
   };
 
   services.pulseaudio.enable = false;
+  services.upower.enable = true;
+  hardware.bluetooth = {
+    enable = true;
+    powerOnBoot = false;
+  };
   security.pam.services.hyprlock = {};
   security.rtkit.enable = true;
   services.pipewire = {

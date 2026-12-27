@@ -31,6 +31,21 @@
       platforms = pkgs.lib.platforms.linux;
     };
   };
+
+  quickshellWithLottie = pkgs.symlinkJoin {
+    name = "quickshell-with-lottie";
+    paths = [pkgs-unstable.quickshell];
+    nativeBuildInputs = [pkgs.makeWrapper];
+    postBuild = let
+      qtlottie = pkgs-unstable.kdePackages.qtlottie;
+    in ''
+      for executable in quickshell qs; do
+        wrapProgram "$out/bin/$executable" \
+          --prefix NIXPKGS_QT6_QML_IMPORT_PATH : "${qtlottie}/lib/qt-6/qml" \
+          --prefix QT_PLUGIN_PATH : "${qtlottie}/lib/qt-6/plugins"
+      done
+    '';
+  };
 in {
   imports = [
     # ./statusbars/${settings.usr.display.statusbar}.nix
@@ -93,6 +108,7 @@ in {
       -- re-evaluate the config, at which point its Lua API is available.
       hl.plugin.load("${hyprglass}/lib/libhyprglass.so")
       dofile("${config.home.homeDirectory}/dev/AidanThomas/hyprland-config/hyprland.lua")
+      hl.config({ input = { sensitivity = ${builtins.toJSON settings.usr.display.pointerSensitivity} } })
       ${settings.usr.display.hyprlandExtraConfig or ""}
     '';
   };
@@ -104,6 +120,7 @@ in {
     "${config.home.homeDirectory}/dev/AidanThomas/hyprland-config/lua";
 
   home.packages = [
+    quickshellWithLottie
     pkgs.wl-clipboard
     pkgs.grim
     pkgs.slurp

@@ -8,6 +8,7 @@
     };
     display = {
       wm = "hyprland";
+      pointerSensitivity = 0;
       statusbar = "eww";
       backend = "wayland";
     };

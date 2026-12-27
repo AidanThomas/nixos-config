@@ -21,6 +21,7 @@
       };
     in {
       wm = "hyprland";
+      pointerSensitivity = -0.8;
       monitors = [main portrait];
       hyprlandExtraConfig = ''
         hl.env("LIBVA_DRIVER_NAME", "nvidia")
