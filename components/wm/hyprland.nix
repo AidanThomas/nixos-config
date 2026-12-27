@@ -1,5 +1,6 @@
 {
   config,
+  settings,
   lib,
   pkgs,
   pkgs-unstable,
@@ -92,6 +93,7 @@ in {
       -- re-evaluate the config, at which point its Lua API is available.
       hl.plugin.load("${hyprglass}/lib/libhyprglass.so")
       dofile("${config.home.homeDirectory}/dev/AidanThomas/hyprland-config/hyprland.lua")
+      ${settings.usr.display.hyprlandExtraConfig or ""}
     '';
   };
 

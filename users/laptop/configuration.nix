@@ -43,8 +43,6 @@
   services.xserver = {
     enable = true;
 
-    displayManager.lightdm.enable = true;
-
     windowManager.bspwm.enable =
       if settings.usr.display.wm == "bspwm"
       then true

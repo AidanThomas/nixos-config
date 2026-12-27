@@ -21,6 +21,7 @@
     ../../components/programs/git.nix
     ../../components/programs/bash.nix
     ../../components/programs/codex.nix
+    ../../components/terminals/kitty.nix
 
     # Services
     ../../components/services/caffeine.nix
