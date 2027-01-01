@@ -1,8 +1,6 @@
 {
   pkgs,
   settings,
-  inputs,
-  system,
   ...
 }: {
   imports = [./hardware-configuration.nix];
@@ -58,9 +56,6 @@
     if settings.usr.display.wm == "hyprland"
     then {
       enable = true;
-      package = inputs.hyprland.packages.${system}.hyprland.override {
-        glaze-hyprland = pkgs.glaze;
-      };
       xwayland.enable = true;
     }
     else {};

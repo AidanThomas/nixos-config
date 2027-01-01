@@ -3,18 +3,22 @@
     "aquamarine": {
       "inputs": {
         "hyprutils": [
+          "hyprland-config",
           "hyprland",
           "hyprutils"
         ],
         "hyprwayland-scanner": [
+          "hyprland-config",
           "hyprland",
           "hyprwayland-scanner"
         ],
         "nixpkgs": [
+          "hyprland-config",
           "hyprland",
           "nixpkgs"
         ],
         "systems": [
+          "hyprland-config",
           "hyprland",
           "systems"
         ]
@@ -111,14 +115,17 @@
     "hyprcursor": {
       "inputs": {
         "hyprlang": [
+          "hyprland-config",
           "hyprland",
           "hyprlang"
         ],
         "nixpkgs": [
+          "hyprland-config",
           "hyprland",
           "nixpkgs"
         ],
         "systems": [
+          "hyprland-config",
           "hyprland",
           "systems"
         ]
@@ -157,14 +164,17 @@
     "hyprgraphics": {
       "inputs": {
         "hyprutils": [
+          "hyprland-config",
           "hyprland",
           "hyprutils"
         ],
         "nixpkgs": [
+          "hyprland-config",
           "hyprland",
           "nixpkgs"
         ],
         "systems": [
+          "hyprland-config",
           "hyprland",
           "systems"
         ]
@@ -216,34 +226,63 @@
         "url": "https://github.com/hyprwm/Hyprland"
       }
     },
+    "hyprland-config": {
+      "inputs": {
+        "hyprglass": "hyprglass",
+        "hyprland": "hyprland",
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1798806632,
+        "narHash": "sha256-iRfFx2TdErb7nXtqOuWec8UDjvc5OogQ5I55lKb8Xhc=",
+        "owner": "AidanThomas",
+        "repo": "hyprland-config",
+        "rev": "dea4cebeaaf8f6d967ce212c84074ef8e0352cc6",
+        "type": "github"
+      },
+      "original": {
+        "owner": "AidanThomas",
+        "repo": "hyprland-config",
+        "type": "github"
+      }
+    },
     "hyprland-guiutils": {
       "inputs": {
         "aquamarine": [
+          "hyprland-config",
           "hyprland",
           "aquamarine"
         ],
         "hyprgraphics": [
+          "hyprland-config",
           "hyprland",
           "hyprgraphics"
         ],
         "hyprlang": [
+          "hyprland-config",
           "hyprland",
           "hyprlang"
         ],
         "hyprtoolkit": "hyprtoolkit",
         "hyprutils": [
+          "hyprland-config",
           "hyprland",
           "hyprutils"
         ],
         "hyprwayland-scanner": [
+          "hyprland-config",
           "hyprland",
           "hyprwayland-scanner"
         ],
         "nixpkgs": [
+          "hyprland-config",
           "hyprland",
           "nixpkgs"
         ],
         "systems": [
+          "hyprland-config",
           "hyprland",
           "systems"
         ]
@@ -265,10 +304,12 @@
     "hyprland-protocols": {
       "inputs": {
         "nixpkgs": [
+          "hyprland-config",
           "hyprland",
           "nixpkgs"
         ],
         "systems": [
+          "hyprland-config",
           "hyprland",
           "systems"
         ]
@@ -290,14 +331,17 @@
     "hyprlang": {
       "inputs": {
         "hyprutils": [
+          "hyprland-config",
           "hyprland",
           "hyprutils"
         ],
         "nixpkgs": [
+          "hyprland-config",
           "hyprland",
           "nixpkgs"
         ],
         "systems": [
+          "hyprland-config",
           "hyprland",
           "systems"
         ]
@@ -319,36 +363,43 @@
     "hyprtoolkit": {
       "inputs": {
         "aquamarine": [
+          "hyprland-config",
           "hyprland",
           "hyprland-guiutils",
           "aquamarine"
         ],
         "hyprgraphics": [
+          "hyprland-config",
           "hyprland",
           "hyprland-guiutils",
           "hyprgraphics"
         ],
         "hyprlang": [
+          "hyprland-config",
           "hyprland",
           "hyprland-guiutils",
           "hyprlang"
         ],
         "hyprutils": [
+          "hyprland-config",
           "hyprland",
           "hyprland-guiutils",
           "hyprutils"
         ],
         "hyprwayland-scanner": [
+          "hyprland-config",
           "hyprland",
           "hyprland-guiutils",
           "hyprwayland-scanner"
         ],
         "nixpkgs": [
+          "hyprland-config",
           "hyprland",
           "hyprland-guiutils",
           "nixpkgs"
         ],
         "systems": [
+          "hyprland-config",
           "hyprland",
           "hyprland-guiutils",
           "systems"
@@ -371,10 +422,12 @@
     "hyprutils": {
       "inputs": {
         "nixpkgs": [
+          "hyprland-config",
           "hyprland",
           "nixpkgs"
         ],
         "systems": [
+          "hyprland-config",
           "hyprland",
           "systems"
         ]
@@ -396,10 +449,12 @@
     "hyprwayland-scanner": {
       "inputs": {
         "nixpkgs": [
+          "hyprland-config",
           "hyprland",
           "nixpkgs"
         ],
         "systems": [
+          "hyprland-config",
           "hyprland",
           "systems"
         ]
@@ -421,14 +476,17 @@
     "hyprwire": {
       "inputs": {
         "hyprutils": [
+          "hyprland-config",
           "hyprland",
           "hyprutils"
         ],
         "nixpkgs": [
+          "hyprland-config",
           "hyprland",
           "nixpkgs"
         ],
         "systems": [
+          "hyprland-config",
           "hyprland",
           "systems"
         ]
@@ -515,6 +573,7 @@
       "inputs": {
         "flake-compat": "flake-compat",
         "nixpkgs": [
+          "hyprland-config",
           "hyprland",
           "nixpkgs"
         ]
@@ -557,8 +616,7 @@
       "inputs": {
         "codex": "codex",
         "home-manager": "home-manager",
-        "hyprglass": "hyprglass",
-        "hyprland": "hyprland",
+        "hyprland-config": "hyprland-config",
         "nixpkgs": "nixpkgs_3",
         "nixpkgs-unstable": "nixpkgs-unstable",
         "quickshell-config": "quickshell-config"
@@ -597,26 +655,32 @@
     "xdph": {
       "inputs": {
         "hyprland-protocols": [
+          "hyprland-config",
           "hyprland",
           "hyprland-protocols"
         ],
         "hyprlang": [
+          "hyprland-config",
           "hyprland",
           "hyprlang"
         ],
         "hyprutils": [
+          "hyprland-config",
           "hyprland",
           "hyprutils"
         ],
         "hyprwayland-scanner": [
+          "hyprland-config",
           "hyprland",
           "hyprwayland-scanner"
         ],
         "nixpkgs": [
+          "hyprland-config",
           "hyprland",
           "nixpkgs"
         ],
         "systems": [
+          "hyprland-config",
           "hyprland",
           "systems"
         ]

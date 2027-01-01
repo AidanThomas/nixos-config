@@ -13,15 +13,9 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     codex.url = "github:sadjow/codex-cli-nix/v0.180.0";
-    # Hyprland plugins are ABI-sensitive, so keep this paired with the
-    # compatible HyprGlass revision below.
-    hyprland = {
-      url = "git+https://github.com/hyprwm/Hyprland?rev=efb50993780079460b0cbed1363e2166a2de1d9f&submodules=1";
-    };
-    hyprglass = {
-      # HyprGlass 0.8.0 targets Hyprland 0.56.2.
-      url = "github:hyprnux/hyprglass/77636c5711ed572ca199a84d06146ccac0951786";
-      flake = false;
+    hyprland-config = {
+      url = "github:AidanThomas/hyprland-config";
+      inputs.nixpkgs.follows = "nixpkgs";
     };
   };
 
@@ -29,7 +23,6 @@
     nixpkgs,
     nixpkgs-unstable,
     home-manager,
-    hyprland,
     ...
   } @ inputs: let
     lib = nixpkgs.lib;
@@ -48,6 +41,7 @@
       lib.nixosSystem {
         inherit system;
         modules = [
+          inputs.hyprland-config.nixosModules.default
           ./users/${name}/configuration.nix
         ];
         specialArgs = {
