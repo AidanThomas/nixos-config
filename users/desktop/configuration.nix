@@ -157,6 +157,8 @@
   programs.noisetorch.enable = false;
 
   services.mozillavpn.enable = true;
+  services.ratbagd.enable = true;
+  services.udev.packages = [pkgs.bazecor];
 
   environment.shells = with pkgs; [bash zsh];
   users.defaultUserShell = pkgs.bash;

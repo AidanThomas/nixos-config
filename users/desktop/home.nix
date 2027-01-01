@@ -62,6 +62,11 @@ in {
       pkgs.pulsemixer
       pkgs.runelite
       pkgs.lutris
+      pkgs.prismlauncher
+      pkgs.waywall
+      pkgs.ninjabrain-bot
+      pkgs.piper
+      pkgs.bazecor
 
       # Theming
       pkgs.capitaine-cursors
