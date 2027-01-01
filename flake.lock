@@ -533,6 +533,26 @@
         "type": "github"
       }
     },
+    "quickshell-config": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs-unstable"
+        ]
+      },
+      "locked": {
+        "lastModified": 1798801288,
+        "narHash": "sha256-h77BELcfElNvTcLwyBQigxgIqfUiWgN9tu+Yyz7Bdbs=",
+        "owner": "AidanThomas",
+        "repo": "quickshell",
+        "rev": "9b07ba9034a34ca9cc5e7d38ac90a9263f73ce63",
+        "type": "github"
+      },
+      "original": {
+        "owner": "AidanThomas",
+        "repo": "quickshell",
+        "type": "github"
+      }
+    },
     "root": {
       "inputs": {
         "codex": "codex",
@@ -540,7 +560,8 @@
         "hyprglass": "hyprglass",
         "hyprland": "hyprland",
         "nixpkgs": "nixpkgs_3",
-        "nixpkgs-unstable": "nixpkgs-unstable"
+        "nixpkgs-unstable": "nixpkgs-unstable",
+        "quickshell-config": "quickshell-config"
       }
     },
     "systems": {
