@@ -4,17 +4,13 @@
   settings,
   config,
   ...
-}: let
-  scripts =
-    map (script: ./scripts/${script})
-    (builtins.attrNames (builtins.readDir ./scripts));
-in {
+}: {
   imports =
     [
-      ../../components/wm/${settings.usr.display.wm}.nix
-      ../../components/terminals/${settings.usr.terminal}.nix
+      ./components/wm/${settings.usr.display.wm}.nix
+      ./components/terminals/${settings.usr.terminal}.nix
     ]
-    ++ settings.importFiles;
+    ++ settings.home.importFiles;
 
   nixpkgs.config.allowUnfree = true;
   nixpkgs.config.permittedInsecurePackages = ["electron-25.9.0"];
@@ -23,7 +19,7 @@ in {
   home.homeDirectory = "/home/" + settings.usr.username;
 
   # You should not change this value, even if you update Home Manager
-  home.stateVersion = "23.11";
+  home.stateVersion = settings.usr.stateVersion;
 
   fonts.fontconfig.enable = true;
 
@@ -68,12 +64,12 @@ in {
       pkgs.qogir-icon-theme # Icons and cursors
 
       (pkgs.writeShellScriptBin "switch-system" ''
-        echo "Rebuilding nixos config for: laptop"
-        sudo nixos-rebuild switch --flake ~/.dotfiles#laptop
+        echo "Rebuilding nixos config for: ${settings.name}"
+        sudo nixos-rebuild switch --flake ~/.dotfiles#${settings.name}
       '')
       (pkgs.writeShellScriptBin "switch-home" ''
-        echo "Rebuilding home-manager config for: laptop"
-        home-manager switch --flake ~/.dotfiles#laptop
+        echo "Rebuilding home-manager config for: ${settings.name}"
+        home-manager switch --flake ~/.dotfiles#${settings.name}
       '')
     ]
     # Unstable packages
@@ -89,8 +85,8 @@ in {
         --enable-features=UseOzonePlatform --ozone-platform=wayland
       ''
       else '''';
-    ".wallpapers".source = ../../components/symlinks/wallpapers;
-    ".local/share/applications".source = ../../components/symlinks/applications;
+    ".wallpapers".source = ./components/symlinks/wallpapers;
+    ".local/share/applications".source = ./components/symlinks/applications;
     ".config/BetterDiscord/themes/mocha.theme.css".text = ''
        /**
        * @name Catppuccin Mocha
@@ -122,7 +118,7 @@ in {
     # - Qogir-dark
     name = "Qogir";
     package = pkgs.qogir-icon-theme;
-    size = 24;
+    size = settings.usr.cursorSize;
     gtk.enable = true;
     x11.enable = true;
   };
@@ -137,7 +133,7 @@ in {
     cursorTheme = {
       name = "Qogir";
       package = pkgs.qogir-icon-theme;
-      size = 24;
+      size = settings.usr.cursorSize;
     };
     # Themes:
     # - la-capitaine-icon-theme

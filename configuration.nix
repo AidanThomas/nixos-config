@@ -1,10 +1,9 @@
 {
+  lib,
   pkgs,
   settings,
   ...
 }: {
-  imports = [./hardware-configuration.nix];
-
   boot.loader.grub = {
     enable = true;
     device = "nodev";
@@ -18,7 +17,7 @@
   networking.hostName = settings.sys.hostname;
   networking.hosts = {
   };
-  networking.firewall.allowedTCPPorts = [3000];
+  networking.firewall.allowedTCPPorts = settings.sys.allowedTCPPorts;
   networking.networkmanager.enable = true;
 
   time.timeZone = "Europe/London";
@@ -71,19 +70,14 @@
 
   services.displayManager = {
     sddm.enable = true;
-    defaultSession = "hyprland";
-    autoLogin = {
+    defaultSession = settings.usr.display.defaultSession;
+    autoLogin = lib.mkIf settings.sys.autoLogin {
       enable = true;
-      user = "aidant";
+      user = settings.usr.username;
     };
   };
 
   services.pulseaudio.enable = false;
-  services.upower.enable = true;
-  hardware.bluetooth = {
-    enable = true;
-    powerOnBoot = false;
-  };
   security.pam.services.hyprlock = {};
   security.rtkit.enable = true;
   services.pipewire = {
@@ -104,26 +98,18 @@
 
   console.keyMap = settings.usr.kb.keymap;
 
-  users.users.aidant = {
+  users.users.${settings.usr.username} = {
     isNormalUser = true;
-    description = "Aidan Thomas";
+    description = settings.usr.description;
     extraGroups = ["networkmanager" "wheel" "docker"];
     packages = [];
   };
-
-  users.users.nixosvmtest = {
-    isSystemUser = true;
-    initialPassword = "test";
-  };
-
-  users.users.nixosvmtest.group = "nixosvmtest";
-  users.groups.nixosvmtest = {};
 
   nixpkgs.config.allowUnfree = true;
   nixpkgs.config.allowUnfreePredicate = _: true;
 
   environment.systemPackages = [
-    pkgs.neovim
+    pkgs.${settings.sys.editor}
     pkgs.wget
     pkgs.git
     pkgs.firefox
@@ -135,11 +121,8 @@
 
   virtualisation.docker = {
     enable = true;
-    daemon.settings = {
-      insecure-registries = ["192.168.1.111:5000"];
-    };
   };
 
-  system.stateVersion = "23.11";
+  system.stateVersion = settings.sys.stateVersion;
   nix.settings.experimental-features = ["nix-command" "flakes"];
 }

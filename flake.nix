@@ -37,17 +37,29 @@
     };
     configurations = ["desktop" "laptop"];
 
-    nixosConfig = name:
+    defaultSettings = import ./users/defaults.nix;
+    settingsFor = name: let
+      host = import ./users/${name}/settings.nix;
+    in
+      lib.recursiveUpdate (lib.recursiveUpdate defaultSettings host) {
+        inherit name;
+        home.importFiles = defaultSettings.home.importFiles ++ (host.home.importFiles or []);
+      };
+
+    nixosConfig = name: let
+      settings = settingsFor name;
+    in
       lib.nixosSystem {
         inherit system;
-        modules = [
-          inputs.hyprland-config.nixosModules.default
-          ./users/${name}/configuration.nix
-        ];
+        modules =
+          [
+            inputs.hyprland-config.nixosModules.default
+            ./configuration.nix
+            ./users/${name}/hardware-configuration.nix
+          ]
+          ++ settings.sys.importFiles;
         specialArgs = {
-          settings = import ./users/${name}/settings.nix;
-          inherit system;
-          inherit inputs;
+          inherit settings system inputs;
         };
       };
 
@@ -55,10 +67,10 @@
       home-manager.lib.homeManagerConfiguration {
         inherit pkgs;
         modules = [
-          ./users/${name}/home.nix
+          ./home.nix
         ];
         extraSpecialArgs = {
-          settings = import ./users/${name}/settings.nix;
+          settings = settingsFor name;
           inherit inputs;
           inherit pkgs-unstable;
         };
