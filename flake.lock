@@ -193,33 +193,6 @@
         "type": "github"
       }
     },
-    "hyprimate": {
-      "inputs": {
-        "hyprland": [
-          "hyprland-config",
-          "hyprland"
-        ],
-        "nixpkgs": [
-          "hyprland-config",
-          "hyprimate",
-          "hyprland",
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "lastModified": 1798393704,
-        "narHash": "sha256-6efO0HQD1dP3nnxqR/AQr+3iLxSlW1jZwEfx9S9M0/g=",
-        "owner": "JustinBacher",
-        "repo": "hyprimate",
-        "rev": "f22eced5b1023dee4db9080e6ba9b5fdc7785e34",
-        "type": "github"
-      },
-      "original": {
-        "owner": "JustinBacher",
-        "repo": "hyprimate",
-        "type": "github"
-      }
-    },
     "hyprland": {
       "inputs": {
         "aquamarine": "aquamarine",
@@ -257,18 +230,17 @@
     "hyprland-config": {
       "inputs": {
         "hyprglass": "hyprglass",
-        "hyprimate": "hyprimate",
         "hyprland": "hyprland",
         "nixpkgs": [
           "nixpkgs"
         ]
       },
       "locked": {
-        "lastModified": 1798885535,
-        "narHash": "sha256-YZOB/BJRmbwq81vW/5j5FF6HU8dOsa7mcZpmBGX9B3o=",
+        "lastModified": 1798897260,
+        "narHash": "sha256-d8WJ525gmsrR9pcLsih675ddw/XYiuEtY2mzYfXWh+Q=",
         "owner": "AidanThomas",
         "repo": "hyprland-config",
-        "rev": "bcbef4bc5b43b1f91298760a4060f0828dc37d05",
+        "rev": "5a4f142708c2f2986e6c91b825a3856a95c10a31",
         "type": "github"
       },
       "original": {

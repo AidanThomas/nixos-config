@@ -118,6 +118,7 @@
 
   programs.dconf.enable = true;
   programs.steam.enable = true;
+  programs.steam.extraCompatPackages = [pkgs.proton-ge-bin];
 
   virtualisation.docker = {
     enable = true;
